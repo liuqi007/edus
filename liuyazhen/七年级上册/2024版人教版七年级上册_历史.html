@@ -15,6 +15,7 @@
             --bg: #0f172a;
             --card: #ffffff;
         }
+        html { scroll-behavior: smooth; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -28,12 +29,27 @@
         .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 8px; }
 
         .chao-dai {
-            max-width: 1000px; margin: 0 auto 36px;
+            max-width: 1000px; margin: 0 auto 20px;
             background: #1e293b; border-radius: 12px; padding: 16px 20px;
             color: #cbd5e1; font-size: 0.84rem; line-height: 2; text-align: center;
             letter-spacing: 0.5px;
         }
         .chao-dai strong { color: #fbbf24; }
+
+        .toc {
+            max-width: 1000px; margin: 0 auto 36px;
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        }
+        .toc a {
+            text-decoration: none; font-size: 0.8rem; padding: 6px 14px;
+            border-radius: 999px; background: #1e293b; color: #cbd5e1;
+            border: 1px solid #334155; transition: all 0.15s;
+        }
+        .toc a:hover { color: #fff; transform: translateY(-1px); }
+        .toc a.t1:hover { border-color: var(--u1); }
+        .toc a.t2:hover { border-color: var(--u2); }
+        .toc a.t3:hover { border-color: var(--u3); }
+        .toc a.t4:hover { border-color: var(--u4); }
 
         .timeline { max-width: 1000px; margin: 0 auto; position: relative; }
         .timeline::before {
@@ -64,10 +80,10 @@
             width: 17px; height: 17px; border-radius: 50%;
             border: 3px solid var(--bg); z-index: 1;
         }
-        .unit-1 .node::before { background: var(--u1); box-shadow: 0 0 0 2px var(--u1); }
-        .unit-2 .node::before { background: var(--u2); box-shadow: 0 0 0 2px var(--u2); }
-        .unit-3 .node::before { background: var(--u3); box-shadow: 0 0 0 2px var(--u3); }
-        .unit-4 .node::before { background: var(--u4); box-shadow: 0 0 0 2px var(--u4); }
+        .node.unit-1::before { background: var(--u1); box-shadow: 0 0 0 2px var(--u1); }
+        .node.unit-2::before { background: var(--u2); box-shadow: 0 0 0 2px var(--u2); }
+        .node.unit-3::before { background: var(--u3); box-shadow: 0 0 0 2px var(--u3); }
+        .node.unit-4::before { background: var(--u4); box-shadow: 0 0 0 2px var(--u4); }
 
         .card {
             background: var(--card); border-radius: 12px; padding: 18px 20px;
@@ -115,7 +131,7 @@
         }
         .qa strong { color: #0f172a; }
 
-        /* ===== 横向时间轴（第一单元总览，两行） ===== */
+        /* ===== 横向时间轴（单元总览，两行） ===== */
         .horizon-axis {
             background: var(--card); border-radius: 12px; padding: 22px 18px 14px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.18);
@@ -162,12 +178,14 @@
             body { padding: 20px 10px 60px; }
             .timeline::before { left: 18px; }
             .unit-title, .node { padding-left: 48px; }
-            .horizon-axis { margin-left: 48px; }
+            .horizon-axis { margin-left: 48px; padding: 16px 10px 10px; }
             .unit-title .badge { width: 40px; height: 40px; font-size: 0.62rem; }
             .node::before { left: 10px; width: 15px; height: 15px; }
             .card { padding: 14px; }
             .header h1 { font-size: 1.25rem; }
             .compare { font-size: 0.76rem; }
+            .axis-name { font-size: 0.66rem; white-space: normal; width: 80px; }
+            .axis-time { font-size: 0.64rem; }
         }
     </style>
 </head>
@@ -175,23 +193,30 @@
 
 <div class="header">
     <h1>中国历史 · 七年级上册</h1>
-    <p>2024 统编版 · 时间轴 + 概念辨析 + 制度对比</p>
+    <p>2024 统编版 · 时间轴 + 概念辨析 + 制度对比 · 按教材课次整理</p>
 </div>
 
 <div class="chao-dai">
     <strong>朝代歌</strong>：三皇五帝始，尧舜禹相传 · 夏商与西周，东周分两段 · 春秋和战国，一统秦两汉 · 三分魏蜀吴，二晋前后延 · 南北朝并立，隋唐五代传
 </div>
 
+<div class="toc">
+    <a class="t1" href="#unit-1">第一单元 · 史前时期</a>
+    <a class="t2" href="#unit-2">第二单元 · 夏商周</a>
+    <a class="t3" href="#unit-3">第三单元 · 秦汉</a>
+    <a class="t4" href="#unit-4">第四单元 · 三国两晋南北朝</a>
+</div>
+
 <div class="timeline">
 
     <!-- ==================== 第一单元 ==================== -->
-    <div class="unit-title unit-1">
+    <div class="unit-title unit-1" id="unit-1">
         <span class="badge">第一<br>单元</span>
         <h2>史前时期：原始社会与中华文明的起源</h2>
-        <div class="sub">旧石器时代 → 新石器时代 · 文明曙光</div>
+        <div class="sub">旧石器时代 → 新石器时代 · 文明曙光（第 1—3 课）</div>
     </div>
 
-    <!-- 第一单元横向总览轴：古人类 + 农耕城址（两行） -->
+    <!-- 第一单元横向总览轴 -->
     <div class="horizon-axis">
         <div class="axis-title">第一单元 · 时间轴总览</div>
         <div class="axis-sub">从中国境内早期人类到早期文明起源（约 170 万年前 — 4000 年前）</div>
@@ -263,8 +288,8 @@
                 <tr><th>对比项</th><th>旧石器时代</th><th>新石器时代</th></tr>
                 <tr>
                     <td>根本区别</td>
-                    <td>“攫取性经济”：以采集、渔猎为生[reference:0]</td>
-                    <td>“生产性经济”：出现农业和家畜饲养业[reference:1]</td>
+                    <td>“攫取性经济”：以采集、渔猎为生</td>
+                    <td>“生产性经济”：出现农业和家畜饲养业</td>
                 </tr>
                 <tr>
                     <td>石器标志</td>
@@ -274,7 +299,7 @@
                 <tr>
                     <td>开端标志</td>
                     <td>人猿揖别，制作打制石器</td>
-                    <td>以<span class="highlight">农业和家畜饲养业的出现</span>作为新石器时代开端的标志[reference:2]</td>
+                    <td>以<span class="highlight">农业和家畜饲养业的出现</span>作为新石器时代开端的标志</td>
                 </tr>
                 <tr>
                     <td>代表人类</td>
@@ -283,29 +308,41 @@
                 </tr>
             </table>
             <div class="qa">
-                <strong>易错提醒：</strong>磨制石器虽然是新石器时代的典型标志，但新石器时代开端的<strong>核心标志是农业和家畜饲养业的出现</strong>，而非单纯看石器是否磨制。农业的产生才从根本上改变了人类的经济生活方式[reference:3]。
+                <strong>易错提醒：</strong>磨制石器虽然是新石器时代的典型标志，但新石器时代开端的<strong>核心标志是农业和家畜饲养业的出现</strong>，而非单纯看石器是否磨制。农业的产生才从根本上改变了人类的经济生活方式。
             </div>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 170 万年</span>
+            <span class="time-tag">第 1 课 · 距今约 170 万年</span>
             <h3>元谋人 <span class="status first">我国最早</span></h3>
             <ul>
                 <li>云南元谋，我国境内目前已确认的最早的古人类之一</li>
-                <li>会制作和使用打制石器</li>
+                <li>会制作和使用打制石器，知道用火</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 70 万 — 20 万年</span>
+            <span class="time-tag">第 1 课 · 距今约 160 万年 / 100 万年</span>
+            <h3>蓝田人 · 郧县人</h3>
+            <ul>
+                <li><span class="highlight">蓝田人</span>：陕西蓝田，距今约 160 万年，属于直立人</li>
+                <li><span class="highlight">郧（yún）县人</span>：湖北郧阳，距今约 100 万年，属于直立人</li>
+                <li>都使用打制石器，考古发现为研究人类起源和古人类演化提供了重要证据</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-1">
+        <div class="card">
+            <span class="time-tag">第 1 课 · 距今约 70 万 — 20 万年</span>
             <h3>北京人 <span class="status must">必背</span></h3>
             <ul>
                 <li>北京周口店龙骨山，<span class="highlight">直立人</span>，保留猿的某些特征，能够直立行走</li>
-                <li><span class="highlight">会使用火</span>——人类演化史上的里程碑（烧烤食物、防寒、照明、驱兽）</li>
+                <li>制作和使用打制石器；<span class="highlight">会使用天然火</span>——人类演化史上的里程碑（烧烤食物、防寒、照明、驱兽）</li>
                 <li>周口店北京人遗址是迄今所知世界上内涵最丰富、材料最齐全的直立人遗址之一</li>
             </ul>
         </div>
@@ -313,253 +350,415 @@
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 3 万年</span>
+            <span class="time-tag">第 1 课 · 距今约 3 万年</span>
             <h3>山顶洞人</h3>
             <ul>
-                <li>模样与现代人基本相同，属于<span class="highlight">晚期智人</span></li>
-                <li>掌握磨光和钻孔技术，可能知道人工取火；有爱美意识</li>
+                <li>北京周口店龙骨山顶部洞穴，模样与现代人基本相同，属于<span class="highlight">晚期智人</span></li>
+                <li>使用打制石器，掌握磨光和钻孔技术，<span class="highlight">可能知道人工取火</span></li>
+                <li>有爱美意识，也会埋葬死者；过集体生活</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 1 万年</span>
+            <span class="time-tag">第 2 课 · 距今约 1 万年</span>
             <h3>原始农业起源 <span class="status key">文明奠基</span></h3>
             <ul>
-                <li>南北方都出现人工栽培农作物：<span class="highlight">水稻、<ruby>粟<rt>sù</rt></ruby>、<ruby>黍<rt>shǔ</rt></ruby></span>最早栽培</li>
-                <li>农业起源促进了定居生活，为文明社会形成奠定重要基础</li>
-                <li>这是新石器时代开端的核心标志[reference:4]</li>
+                <li>距今约 2 万年，先民开始对野生植物进行管理；距今约 1 万年，南北方都出现人工栽培农作物</li>
+                <li>南方长江流域栽培<span class="highlight">水稻</span>，北方黄河流域栽培<span class="highlight"><ruby>粟<rt>sù</rt></ruby>、<ruby>黍<rt>shǔ</rt></ruby></span></li>
+                <li>世界上最早的栽培水稻、粟和黍均发现于我国，是祖先为人类文明作出的重要贡献</li>
+                <li>农业起源促进定居生活，磨制石器、制作陶器、饲养家畜；<strong>原始农业为古代文明社会的形成奠定了重要基础</strong></li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 7000 年</span>
+            <span class="time-tag">第 2 课 · 距今约 7000 年</span>
             <h3>河姆渡人 · 稻作农业 <span class="status must">南北对比</span></h3>
             <ul>
-                <li>长江下游，干栏式建筑（通风防潮），木结构水井</li>
-                <li>骨耜广泛使用，种植水稻；家畜以猪狗为主</li>
+                <li>长江下游（浙江余姚），干栏式建筑（通风防潮），木结构水井（迄今发现年代最早的木结构水井之一）</li>
+                <li>骨耜广泛使用，种植水稻；家畜以猪、狗为主，还狩猎野猪、鹿等</li>
+                <li>懂得使用天然漆，会制作陶器、玉器和简单的乐器骨哨，运用雕刻技术制作艺术品</li>
             </ul>
             <table class="compare">
                 <tr><th>对比项</th><th>河姆渡人</th><th>半坡人</th></tr>
                 <tr><td>流域</td><td>长江下游</td><td>黄河中游</td></tr>
-                <tr><td>房屋</td><td>干栏式</td><td>半地穴式</td></tr>
+                <tr><td>房屋</td><td>干栏式建筑</td><td>半地穴式房屋</td></tr>
                 <tr><td>主要作物</td><td>水稻</td><td><ruby>粟<rt>sù</rt></ruby>、<ruby>黍<rt>shǔ</rt></ruby></td></tr>
-                <tr><td>农业工具</td><td>骨耜</td><td>磨制石器、骨器</td></tr>
+                <tr><td>农业工具</td><td>磨制石器、骨耜</td><td>磨制石器、骨器、角器</td></tr>
+                <tr><td>手工业</td><td>陶器、玉器、骨哨、天然漆</td><td>彩陶、陶埙，会纺织制衣</td></tr>
             </table>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 6000 年</span>
-            <h3>半坡人 · <ruby>粟<rt>sù</rt></ruby>作农业</h3>
+            <span class="time-tag">第 2 课 · 距今约 6000 年</span>
+            <h3>半坡人 · 仰韶文化 · 大汶口文化</h3>
             <ul>
-                <li>黄河中游，半地穴式房屋（保暖避风）</li>
-                <li>种植<ruby>粟<rt>sù</rt></ruby>、<ruby>黍<rt>shǔ</rt></ruby>，制作彩陶（人面鱼纹彩陶盆）</li>
+                <li><span class="highlight">半坡遗址</span>：黄河中游（陕西西安），半地穴式房屋，屋内有灶坑，保暖避风</li>
+                <li>种植<ruby>粟<rt>sù</rt></ruby>、<ruby>黍<rt>shǔ</rt></ruby>，饲养猪、狗；制作精美磨制石器，用弓箭、渔叉渔猎</li>
+                <li>制作彩陶（人面鱼纹彩陶盆）、陶埙，已会纺织、制衣</li>
+                <li><span class="highlight">仰韶文化</span>：黄河中游，距今约 7000—5000 年，以彩陶为重要特征；半坡遗址是重要的仰韶文化遗址</li>
+                <li><span class="highlight">大汶口文化</span>：黄河下游和淮河中下游，距今约 6300—4500 年；晚期墓葬随葬品差别明显，出现<span class="highlight">贫富分化</span></li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">距今约 5300 — 4300 年</span>
+            <span class="time-tag">第 3 课 · 距今约 5300 — 4000 年</span>
             <h3>良渚古城 · 陶寺古城 <span class="status must">文明社会标志</span></h3>
             <ul>
-                <li>良渚古城（浙江余杭）与陶寺古城（山西襄汾）的考古发现，表明当时已出现<span class="highlight">早期国家</span>，是中华文明进入文明社会的重要标志</li>
-                <li>私有制、阶级分化已经出现</li>
+                <li><span class="highlight">良渚古城</span>（浙江余杭，距今约 5300—4300 年）：由宫殿区、内城和外城组成，有大型水利工程，出土玉琮、玉钺等，阶级分化明显</li>
+                <li><span class="highlight">陶寺古城</span>（山西襄汾，距今约 4300—4000 年）：有宫殿建筑、观象台、大型墓葬，阶级分化严重</li>
+                <li>良渚古城、陶寺古城等考古发现，表明当时已出现<span class="highlight">早期国家</span>，是中华文明进入文明社会的重要标志</li>
+                <li>中华文明的起源和初步发展具有<span class="highlight">多元一体</span>的特征</li>
             </ul>
+            <div class="qa">
+                <strong>文明社会标志：</strong><strong>私有制、阶级和国家的产生</strong>是人类进入文明社会的重要标志。大约 5000 多年前，我国原始社会农业、畜牧业发展，人口增长并向区域中心集中，早期城市逐步形成，出现掌握政治、经济、军事和祭祀权力的王，早期国家由此产生。
+            </div>
         </div>
     </div>
 
     <div class="node unit-1">
         <div class="card">
-            <span class="time-tag">传说时代</span>
+            <span class="time-tag">第 3 课 · 传说时代</span>
             <h3>炎黄联盟 · 尧舜禹 · 禅让制</h3>
             <ul>
-                <li>炎帝、黄帝被尊为人文初祖，华夏族逐渐形成</li>
-                <li><span class="highlight">禅让制</span>：将首领位子传给贤德之人（尧→舜→禹）</li>
+                <li>五六千年前，中国进入部落联盟时期；<span class="highlight">阪泉之战</span>炎帝失败归顺黄帝；<span class="highlight">涿鹿之战</span>炎黄联盟打败蚩尤</li>
+                <li>炎黄部落联盟逐渐形成<span class="highlight">华夏族</span>，炎帝和黄帝被后人尊为“人文初祖”</li>
+                <li><span class="highlight">禅让制</span>：将部落联盟首领位子传给贤德之人（尧→舜→禹）</li>
+                <li>大禹治水，采用疏导的方法治理洪水，深受民众爱戴</li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== 第二单元 ==================== -->
-    <div class="unit-title unit-2">
+    <div class="unit-title unit-2" id="unit-2">
         <span class="badge">第二<br>单元</span>
-        <h2>夏商周时期：奴隶制王朝更替与向封建社会过渡</h2>
-        <div class="sub">世袭制 → 分封制 → 礼崩乐坏 → 变法争鸣</div>
+        <h2>夏商周时期：奴隶制王朝的更替和向封建社会的过渡</h2>
+        <div class="sub">世袭制 → 分封制 → 礼崩乐坏 → 变法争鸣（第 4—8 课）</div>
     </div>
 
-    <div class="node unit-2">
-        <div class="card">
-            <span class="time-tag">约 公元前 2070 年</span>
-            <h3>夏朝建立 <span class="status first">第一个奴隶制王朝</span></h3>
-            <ul>
-                <li><span class="highlight">禹</span>建立夏朝，标志着中国早期国家的产生</li>
-                <li>禹之子<span class="highlight">启</span>继位，<span class="highlight">世袭制</span>取代禅让制，“家天下”开始</li>
-                <li>二里头遗址被普遍认为与夏朝后期都城有关</li>
-            </ul>
+    <!-- 第二单元横向总览轴 -->
+    <div class="horizon-axis">
+        <div class="axis-title">第二单元 · 时间轴总览</div>
+        <div class="axis-sub">夏朝建立到秦统一前（约公元前 2070 年 — 公元前 221 年）</div>
+
+        <div class="axis-row paleo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:12%;">
+                <div class="axis-time">约前<br>2070年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">夏朝建立</div>
+            </div>
+            <div class="axis-node" style="left:36%;">
+                <div class="axis-time">约前<br>1600年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">商朝建立</div>
+            </div>
+            <div class="axis-node" style="left:62%;">
+                <div class="axis-time">前<br>1046年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">西周建立</div>
+            </div>
+            <div class="axis-node" style="left:88%;">
+                <div class="axis-time">前<br>771年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">西周灭亡</div>
+            </div>
         </div>
-    </div>
 
-    <div class="node unit-2">
-        <div class="card">
-            <span class="time-tag">约 公元前 1600 年</span>
-            <h3>商朝建立</h3>
-            <ul>
-                <li><span class="highlight">汤</span>灭夏建商，建都于亳；<span class="highlight">盘庚迁殷</span>（今河南安阳）后稳定</li>
-                <li>末代商王纣暴虐，牧野之战中被周武王击败</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="node unit-2">
-        <div class="card">
-            <span class="time-tag">公元前 1046 年</span>
-            <h3>西周建立 · 分封制 <span class="status must">核心制度</span></h3>
-            <ul>
-                <li>周武王<span class="highlight">牧野之战</span>灭商，定都镐京，史称西周</li>
-                <li><span class="highlight">分封制</span>：根据血缘关系远近和功劳大小，分封宗亲和功臣到各地建立诸侯国；诸侯需进献贡赋、服从调遣。加强了周王对地方的控制，扩大了统治范围</li>
-                <li>贵族等级：天子 → 诸侯 → 卿大夫 → 士</li>
-            </ul>
-            <div class="qa">
-                <strong>分封制、宗法制、礼乐制的关系：</strong>宗法制是分封制的<strong>基础</strong>（以血缘为纽带规定分配原则）；分封制是宗法制在<strong>政治上的表现</strong>（实际分配权力和土地）；礼乐制则是维护二者的<strong>工具</strong>，通过礼仪规范等级秩序[reference:5]。
+        <div class="axis-row neolo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:12%;">
+                <div class="axis-time">前<br>770年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">东周开始</div>
+            </div>
+            <div class="axis-node" style="left:36%;">
+                <div class="axis-time">前<br>475年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">战国开始</div>
+            </div>
+            <div class="axis-node" style="left:62%;">
+                <div class="axis-time">前<br>356年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">商鞅变法</div>
+            </div>
+            <div class="axis-node" style="left:88%;">
+                <div class="axis-time">前<br>256年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">修建都江堰</div>
             </div>
         </div>
     </div>
 
     <div class="node unit-2">
         <div class="card">
-            <span class="time-tag">公元前 770 年</span>
+            <span class="time-tag">第 4 课 · 约公元前 2070 年</span>
+            <h3>夏朝建立 <span class="status first">第一个奴隶制王朝</span></h3>
+            <ul>
+                <li><span class="highlight">禹</span>建立夏朝，定都阳城，标志着中国早期国家的产生</li>
+                <li>禹之子<span class="highlight">启</span>继位，<span class="highlight">世袭制</span>取代禅让制，“家天下”开始</li>
+                <li>二里头遗址被普遍认为与夏朝后期都城有关，出土绿松石龙形器等重要文物</li>
+                <li>夏朝最后一个王桀统治残暴，约公元前 1600 年被商汤所灭</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-2">
+        <div class="card">
+            <span class="time-tag">第 4 课 · 约公元前 1600 年</span>
+            <h3>商朝建立</h3>
+            <ul>
+                <li><span class="highlight">汤</span>灭夏建商，建都于亳；<span class="highlight">盘庚迁殷</span>（今河南安阳）后稳定</li>
+                <li>商朝青铜铸造业发达，甲骨文是商朝时期刻写在龟甲和兽骨上的文字</li>
+                <li>末代商王纣暴虐，在牧野之战中被周武王击败，商朝灭亡</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-2">
+        <div class="card">
+            <span class="time-tag">第 4 课 · 公元前 1046 年</span>
+            <h3>西周建立 · 分封制 <span class="status must">核心制度</span></h3>
+            <ul>
+                <li>周武王<span class="highlight">牧野之战</span>灭商，定都镐京，史称西周</li>
+                <li><span class="highlight">分封制</span>：为稳定周初政治形势、巩固疆土，周王根据血缘关系远近和功劳大小，将宗亲和功臣分封到各地建立诸侯国</li>
+                <li>诸侯义务：服从周王调遣、进献贡赋、镇守疆土、随从作战；贵族等级：天子 → 诸侯 → 卿大夫 → 士</li>
+                <li>作用：加强了周王对地方的控制，扩大了统治范围</li>
+                <li>公元前 841 年发生<span class="highlight">国人暴动</span>（周厉王时）；公元前 771 年，犬戎攻破镐京，西周灭亡</li>
+            </ul>
+            <div class="qa">
+                <strong>分封制、宗法制、礼乐制的关系：</strong>宗法制是分封制的<strong>基础</strong>（以血缘为纽带规定分配原则）；分封制是宗法制在<strong>政治上的表现</strong>（实际分配权力和土地）；礼乐制则是维护二者的<strong>工具</strong>，通过礼仪规范等级秩序。
+            </div>
+        </div>
+    </div>
+
+    <div class="node unit-2">
+        <div class="card">
+            <span class="time-tag">第 5 课 · 公元前 770 年</span>
             <h3>东周开始 · 春秋时期 <span class="status key">社会转型</span></h3>
             <ul>
                 <li>周平王东迁洛邑，史称东周；东周前期为<span class="highlight">春秋</span>（前 770 — 前 476 年）</li>
                 <li>王室衰微，分封制逐步瓦解，“礼崩乐坏”，诸侯争霸</li>
-                <li>经济：<span class="highlight">铁制农具和牛耕</span>出现并推广</li>
-                <li>第一个称霸的是齐桓公（“尊王攘夷”）</li>
+                <li>经济：<span class="highlight">铁制农具和牛耕</span>出现并推广，手工业、商业发展</li>
+                <li>第一个称霸的是<span class="highlight">齐桓公</span>：任用管仲改革，以“尊王攘夷”为口号，在葵丘会盟诸侯</li>
+                <li>其他霸主：晋文公（城濮之战）、楚庄王、吴王阖闾、越王勾践（卧薪尝胆）等</li>
+                <li>民族关系：中原“诸华”“诸夏”与周边戎、狄、蛮、夷交往交融，产生<span class="highlight">华夏认同</span>观念</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-2">
         <div class="card">
-            <span class="time-tag">公元前 475 年</span>
+            <span class="time-tag">第 6 课 · 公元前 475 年</span>
             <h3>战国时期 · 商鞅变法 <span class="status must">高频考点</span></h3>
             <ul>
-                <li>战国七雄：齐、楚、燕、韩、赵、魏、秦；战争以<span class="highlight">兼并</span>为主</li>
-                <li><span class="highlight">公元前 356 年，商鞅在秦国变法</span>：奖励耕织、奖励军功、确立县制、废除井田制、统一度量衡</li>
-                <li><span class="highlight">作用</span>：使秦国综合国力大为增强，军队战斗力提高，一跃成为最强盛的诸侯国，<strong>为以后秦统一中国奠定了基础</strong>[reference:6]</li>
+                <li>战国七雄：齐、楚、燕、韩、赵、魏、秦；形成背景：<span class="highlight">三家分晋</span>（韩、赵、魏）、<span class="highlight">田氏代齐</span></li>
+                <li>著名战役：桂陵之战、马陵之战、长平之战；战争以<span class="highlight">兼并</span>为主</li>
+                <li><span class="highlight">公元前 356 年，商鞅在秦国变法</span>（秦孝公支持）：
+                    <br>政治：确立县制、废除贵族世袭特权、改革户籍制度、严明法度；
+                    <br>经济：废除旧的土地制度（井田制）、鼓励耕织、统一度量衡；
+                    <br>军事：奖励军功
+                </li>
+                <li><span class="highlight">作用</span>：使秦国综合国力大为增强，军队战斗力提高，一跃成为最强盛的诸侯国，<strong>为以后秦统一中国奠定了基础</strong></li>
                 <li>公元前 256 年，李冰主持修建<span class="highlight">都江堰</span>，使成都平原成为“天府之国”</li>
             </ul>
             <div class="qa">
-                <strong>商鞅变法中最关键的几条：</strong>对旧制度打击最大的是“废除贵族世袭特权”；对封建制度确立起决定作用的是“废除旧的土地制度（井田制）”；有利于加强中央集权的是“确立县制”[reference:7]。
+                <strong>商鞅变法中最关键的几条：</strong>对旧制度打击最大的是“废除贵族世袭特权”；对封建制度确立起决定作用的是“废除旧的土地制度（井田制）”；有利于加强中央集权的是“确立县制”；最能体现变法性质的是“废除旧的土地制度”；对提高军队战斗力起直接作用的是“奖励军功”。
             </div>
         </div>
     </div>
 
     <div class="node unit-2">
         <div class="card">
-            <span class="time-tag">春秋战国 · 思想文化</span>
+            <span class="time-tag">第 7 课 · 春秋战国 · 思想文化</span>
             <h3>百家争鸣 <span class="status must">必背</span></h3>
             <table class="compare">
                 <tr><th>学派</th><th>代表人物</th><th>核心主张</th></tr>
-                <tr><td>道家</td><td>老子（春秋）</td><td>顺应自然，“无为而治”；《道德经》</td></tr>
-                <tr><td>儒家</td><td>孔子（春秋）</td><td>核心“仁”；“为政以德”；“有教无类”</td></tr>
-                <tr><td>儒家</td><td>孟子（战国）</td><td>“仁政”；“民为贵，社稷次之，君为轻”[reference:8]</td></tr>
-                <tr><td>儒家</td><td>荀子（战国）</td><td>“礼治”，礼法并用[reference:9]</td></tr>
-                <tr><td>墨家</td><td>墨子（战国）</td><td>“兼爱”“非攻”；选贤任能；提倡节俭[reference:10]</td></tr>
-                <tr><td>道家</td><td>庄子（战国）</td><td>顺应自然和民心，“逍遥”[reference:11]</td></tr>
-                <tr><td>法家</td><td>韩非（战国）</td><td>以法治国；建立中央集权专制统治[reference:12]</td></tr>
+                <tr><td>道家</td><td>老子（春秋）</td><td>“道”是万物本原，顺应自然、辩证法思想；“无为而治”；《道德经》（《老子》）</td></tr>
+                <tr><td>儒家</td><td>孔子（春秋）</td><td>核心“仁”；“为政以德”；创办私学，“有教无类”“因材施教”；言论辑成《论语》</td></tr>
+                <tr><td>儒家</td><td>孟子（战国）</td><td>“仁政”；“民为贵，社稷次之，君为轻”</td></tr>
+                <tr><td>儒家</td><td>荀子（战国）</td><td>“礼治”，礼法并用</td></tr>
+                <tr><td>墨家</td><td>墨子（战国）</td><td>“兼爱”“非攻”；选贤任能；提倡节俭</td></tr>
+                <tr><td>道家</td><td>庄子（战国）</td><td>顺应自然和民心，追求精神自由</td></tr>
+                <tr><td>法家</td><td>韩非（战国）</td><td>以法治国；树立君主权威，建立中央集权专制统治</td></tr>
+                <tr><td>兵家</td><td>孙武（春秋末期）</td><td>《孙子兵法》，“知彼知己，百战不殆”</td></tr>
             </table>
             <ul style="margin-top:10px;">
-                <li><span class="highlight">甲骨文</span>：商周时期刻在龟甲兽骨上的文字，我国已发现年代最早、体系较为完整的文字</li>
-                <li><span class="highlight">青铜器</span>：司母戊鼎（最重）、四羊方尊（造型精美）</li>
+                <li><span class="highlight">百家争鸣的影响</span>：促进了思想和学术的繁荣，成为中国古代第一次思想文化发展的高峰，为中国古代文化的发展奠定了基础</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-2">
+        <div class="card">
+            <span class="time-tag">第 8 课 · 夏商周时期的科技与文化</span>
+            <h3>科技与文化成就 <span class="status must">必背</span></h3>
+            <ul>
+                <li><strong>天文历法</strong>：甲骨文中有日食、月食的记录；《诗经》记载了我国历史上第一次有确切日期的日食；《春秋》记载了哈雷彗星扫过北斗；战国时期人们已经把一年分为<span class="highlight">二十四节气</span></li>
+                <li><strong>医学</strong>：春秋战国之际名医<span class="highlight">扁鹊</span>，总结出望、闻、问、切四种诊断疾病的方法</li>
+                <li><strong>文学</strong>：战国末期楚国诗人<span class="highlight">屈原</span>，代表作《离骚》，是“楚辞”的代表作；《诗经》是我国现存第一部诗歌总集</li>
+                <li><strong>甲骨文</strong>：商朝刻写在龟甲、兽骨上的文字，我国已发现的年代最早、体系较为完整的文字；清朝王懿荣首次发现；造字方法有象形、指事、会意、形声、假借等</li>
+                <li><strong>青铜器</strong>：商周时期铸造业发达；<span class="highlight">司母戊鼎</span>（后母戊鼎）是迄今世界上出土的最重的青铜器；四羊方尊造型精美；利簋记载武王伐纣；四川广汉<span class="highlight">三星堆</span>青铜面具等体现古蜀文明；青铜器上铸刻的文字称为“金文”或“铭文”</li>
+                <li><strong>音乐</strong>：湖北随州出土的战国<span class="highlight">曾侯乙编钟</span>，音律齐全，工艺精美</li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== 第三单元 ==================== -->
-    <div class="unit-title unit-3">
+    <div class="unit-title unit-3" id="unit-3">
         <span class="badge">第三<br>单元</span>
         <h2>秦汉时期：统一多民族封建国家的建立和巩固</h2>
-        <div class="sub">大一统 → 巩固 → 丝绸之路 → 东汉兴衰</div>
+        <div class="sub">大一统 → 巩固 → 丝绸之路 → 东汉兴衰 → 科技文化（第 9—15 课）</div>
+    </div>
+
+    <!-- 第三单元横向总览轴 -->
+    <div class="horizon-axis">
+        <div class="axis-title">第三单元 · 时间轴总览</div>
+        <div class="axis-sub">秦统一到东汉末年（公元前 221 年 — 公元 184 年）</div>
+
+        <div class="axis-row paleo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:12%;">
+                <div class="axis-time">前<br>221年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">秦统一中国</div>
+            </div>
+            <div class="axis-node" style="left:36%;">
+                <div class="axis-time">前<br>209年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">陈胜吴广起义</div>
+            </div>
+            <div class="axis-node" style="left:62%;">
+                <div class="axis-time">前<br>207年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">秦朝灭亡</div>
+            </div>
+            <div class="axis-node" style="left:88%;">
+                <div class="axis-time">前<br>202年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">西汉建立</div>
+            </div>
+        </div>
+
+        <div class="axis-row neolo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:10%;">
+                <div class="axis-time">前<br>141年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">汉武帝即位</div>
+            </div>
+            <div class="axis-node" style="left:30%;">
+                <div class="axis-time">前<br>138年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">张骞出使西域</div>
+            </div>
+            <div class="axis-node" style="left:50%;">
+                <div class="axis-time">前<br>60年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">设西域都护</div>
+            </div>
+            <div class="axis-node" style="left:70%;">
+                <div class="axis-time">公元<br>25年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">东汉建立</div>
+            </div>
+            <div class="axis-node" style="left:90%;">
+                <div class="axis-time">公元<br>184年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">黄巾起义</div>
+            </div>
+        </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">公元前 221 年</span>
+            <span class="time-tag">第 9 课 · 公元前 221 年</span>
             <h3>秦统一中国 <span class="status first">第一个统一多民族封建国家</span></h3>
             <ul>
-                <li>嬴政灭六国，定都咸阳，称“始皇帝”</li>
-                <li>创立<span class="highlight">中央集权制度</span>：中央设丞相、太尉、御史大夫；地方全面推行<span class="highlight">郡县制</span>，取代分封制</li>
-                <li>统一文字（小篆）、货币（圆形方孔半两钱）、度量衡；修长城、开灵渠</li>
+                <li>公元前 230 — 前 221 年，秦王嬴政先后灭六国，定都咸阳，称“始皇帝”</li>
+                <li>创立<span class="highlight">中央集权制度</span>：
+                    <br>中央：皇帝制度；设丞相（掌行政）、太尉（掌军事）、御史大夫（掌监察）；
+                    <br>地方：全面推行<span class="highlight">郡县制</span>，郡县长官由朝廷直接任免，不得世袭，取代分封制
+                </li>
+                <li>巩固统一：统一文字（<span class="highlight">小篆</span>）、统一货币（<span class="highlight">圆形方孔半两钱</span>）、统一度量衡；车同轨，修筑驰道；开凿灵渠；北击匈奴，修筑长城（西起临洮，东到辽东）</li>
+                <li>秦朝疆域：东至东海，西到陇西，北至长城一带，南达南海</li>
+                <li>意义：结束了春秋战国以来长期争战混乱的局面，建立起我国历史上第一个统一的多民族的封建国家</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">制度辨析 · 必考</span>
+            <span class="time-tag">第 9 课 · 制度辨析 · 必考</span>
             <h3>分封制 vs 郡县制：地方行政的根本变革 <span class="status must">高频对比</span></h3>
             <table class="compare">
                 <tr><th>对比项</th><th>西周分封制</th><th>秦朝郡县制</th></tr>
                 <tr><td>划分依据</td><td>血缘关系远近、功劳大小</td><td>按<span class="highlight">地域</span>划分</td></tr>
                 <tr><td>官员产生</td><td>受封诸侯有较大独立性，可再分封</td><td>郡县长官由<span class="highlight">朝廷直接任免</span>，不得世袭</td></tr>
                 <tr><td>与中央关系</td><td>诸侯对周王称臣纳贡，但独立性较强</td><td>中央垂直管理地方，<span class="highlight">中央集权</span></td></tr>
-                <tr><td>历史影响</td><td>容易形成<span class="highlight">地方割据</span>势力</td><td>加强中央集权，<span class="highlight">开创此后历代王朝地方行政的基本模式</span>[reference:13]</td></tr>
+                <tr><td>历史影响</td><td>容易形成<span class="highlight">地方割据</span>势力</td><td>加强中央集权，<span class="highlight">开创此后历代王朝地方行政的基本模式</span></td></tr>
             </table>
         </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">公元前 209 年</span>
-            <h3>陈胜吴广起义 · 秦亡</h3>
+            <span class="time-tag">第 10 课 · 公元前 209 年</span>
+            <h3>秦末农民大起义 · 秦亡 <span class="status must">必背</span></h3>
             <ul>
-                <li>大泽乡起义，<span class="highlight">我国历史上第一次大规模农民起义</span></li>
-                <li>沉重打击秦朝统治；秦朝最终灭亡</li>
+                <li><strong>秦的暴政</strong>：赋税沉重，徭役、兵役繁重；法律严苛；焚书坑儒；秦二世统治更加残暴</li>
+                <li>公元前 209 年，<span class="highlight">陈胜、吴广</span>在大泽乡发动起义，建立“张楚”政权，是<span class="highlight">我国历史上第一次大规模农民起义</span></li>
+                <li>公元前 207 年，<span class="highlight">巨鹿之战</span>中项羽以少胜多大败秦军主力</li>
+                <li>公元前 207 年，刘邦率军攻入咸阳，<span class="highlight">秦朝灭亡</span></li>
+                <li><span class="highlight">楚汉之争</span>（前 206 — 前 202 年）：项羽与刘邦为争夺帝位而战，最终刘邦获胜</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">公元前 202 年</span>
+            <span class="time-tag">第 11 课 · 公元前 202 年</span>
             <h3>西汉建立 · 文景之治</h3>
             <ul>
-                <li>刘邦建立西汉，定都长安，推行<span class="highlight">休养生息</span>政策</li>
-                <li>汉文帝、汉景帝时期政治清明、经济发展，史称“文景之治”</li>
+                <li>刘邦建立西汉，定都长安，史称汉高祖；推行<span class="highlight">休养生息</span>政策：让士兵还乡务农，释放奴婢为平民，减轻赋税（十五税一）、徭役</li>
+                <li>汉文帝、汉景帝时期：注重农业生产，提倡以农为本；减轻赋税和徭役（三十税一）；重视“以德化民”，废除严刑峻法；提倡勤俭治国</li>
+                <li>政治清明，经济发展，人民生活安定，国力增强，史称“<span class="highlight">文景之治</span>”</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">汉武帝时期（前 141 年起）</span>
+            <span class="time-tag">第 12 课 · 汉武帝时期（前 141 年起）</span>
             <h3>秦始皇 vs 汉武帝：巩固统一的措施对比 <span class="status must">必背表格</span></h3>
             <table class="compare">
                 <tr><th>类别</th><th>秦始皇</th><th>汉武帝</th></tr>
                 <tr>
                     <td>政治</td>
                     <td>创立<span class="highlight">中央集权制度</span>（皇帝制度、三公、郡县制）</td>
-                    <td>颁布“<span class="highlight">推恩令</span>”削弱诸侯；建立<span class="highlight">刺史制度</span>[reference:14]</td>
+                    <td>颁布“<span class="highlight">推恩令</span>”削弱诸侯；建立<span class="highlight">刺史制度</span>监察地方；加强皇权</td>
                 </tr>
                 <tr>
                     <td>经济</td>
                     <td>统一货币（圆形方孔半两钱）；统一度量衡</td>
-                    <td>统一铸币（<span class="highlight">五铢钱</span>）；<span class="highlight">盐铁官营</span>[reference:15]</td>
+                    <td>统一铸币（<span class="highlight">五铢钱</span>）；<span class="highlight">盐铁官营</span>、专卖；统一调配物资、平抑物价</td>
                 </tr>
                 <tr>
                     <td>思想文化</td>
                     <td>统一文字（小篆）；焚书坑儒</td>
-                    <td>“<span class="highlight">罢黜百家，尊崇儒术</span>”；兴办太学[reference:16]</td>
+                    <td>“<span class="highlight">罢黜百家，尊崇儒术</span>”；兴办太学，以儒家经典为教材；儒学成为封建社会正统思想</td>
                 </tr>
                 <tr>
                     <td>军事/边疆</td>
                     <td>蒙恬北击匈奴，修万里长城</td>
-                    <td><span class="highlight">卫青、霍去病</span>北击匈奴；<span class="highlight">张骞通西域</span>[reference:17]</td>
+                    <td><span class="highlight">卫青、霍去病</span>北击匈奴（前 119 年漠北战役）；<span class="highlight">张骞通西域</span></td>
                 </tr>
             </table>
             <div class="qa">
@@ -570,121 +769,277 @@
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">公元前 138 年 / 前 60 年</span>
-            <h3>张骞通西域 · 丝绸之路 <span class="status key">中外交流</span></h3>
-            <ul>
-                <li>公元前 138 年，<span class="highlight">张骞第一次出使西域</span>，开辟了中原与西域交往的道路</li>
-                <li><span class="highlight">丝绸之路</span>：长安 → 河西走廊 → 西域 → 中亚、西亚 → 欧洲（罗马），是古代东西方交流的重要通道</li>
-                <li>公元前 60 年，西汉设置<span class="highlight">西域都护府</span>，<strong>标志西域正式归属中央政权</strong>[reference:18]</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="node unit-3">
-        <div class="card">
-            <span class="time-tag">公元 25 年</span>
+            <span class="time-tag">第 13 课 · 公元 25 年</span>
             <h3>东汉建立 · 光武中兴</h3>
             <ul>
-                <li>刘秀（光武帝）建立东汉，定都洛阳，社会安定、经济恢复，史称“光武中兴”</li>
-                <li>东汉中后期外戚宦官交替专权，朝政腐败</li>
+                <li>西汉后期政治腐败；公元 9 年王莽夺权建立新朝，改制失败；刘秀起兵</li>
+                <li>公元 25 年，刘秀（光武帝）称帝，定都洛阳，史称东汉</li>
+                <li><span class="highlight">光武中兴</span>措施：释放奴婢，减轻农民负担，减轻刑法；合并郡县，裁减官员，惩处贪官污吏；允许北方少数民族内迁</li>
+                <li>东汉中后期：<span class="highlight">外戚与宦官交替专权</span>，朝政腐败；豪强地主兼并土地，社会矛盾尖锐</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-3">
         <div class="card">
-            <span class="time-tag">公元 184 年</span>
+            <span class="time-tag">第 13 课 · 公元 184 年</span>
             <h3>黄巾起义 <span class="status must">东汉衰亡</span></h3>
             <ul>
-                <li>张角领导的大规模农民起义，沉重打击东汉统治，<strong>东汉名存实亡</strong></li>
+                <li><span class="highlight">张角</span>创立太平道，领导大规模农民起义，提出“苍天已死，黄天当立，岁在甲子，天下大吉”</li>
+                <li>起义沉重打击了东汉统治，<strong>东汉名存实亡</strong>；此后地方军阀割据混战</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-3">
+        <div class="card">
+            <span class="time-tag">第 14 课 · 公元前 138 年 / 前 60 年</span>
+            <h3>张骞通西域 · 丝绸之路 <span class="status key">中外交流</span></h3>
+            <ul>
+                <li>公元前 138 年，<span class="highlight">张骞第一次出使西域</span>；公元前 119 年第二次出使西域，促进了汉朝与西域的相互了解与往来，为丝绸之路开通奠定基础</li>
+                <li><span class="highlight">丝绸之路</span>：长安 → 河西走廊 → 西域 → 中亚、西亚 → 欧洲（大秦/罗马），是古代东西方往来的大动脉，促进了中国同其他国家和地区的贸易与文化交流</li>
+                <li><span class="highlight">海上丝绸之路</span>：东南沿海港口出发，经中南半岛、马六甲海峡，最远到达印度半岛南端和锡兰（今斯里兰卡）；另一条航线从山东半岛出发，到达朝鲜半岛和日本</li>
+                <li>公元前 60 年，西汉设置<span class="highlight">西域都护府</span>，<strong>标志西域正式归属中央政权</strong>（今新疆地区成为我国不可分割的一部分）</li>
+                <li>东汉明帝时，<span class="highlight">班超</span>经营西域，派甘英出使大秦（罗马帝国）</li>
+                <li>交流：中国的丝绸、漆器、铁器及开渠凿井等技术西传；西域的葡萄、核桃、石榴、苜蓿、良种马等东传；佛教经丝绸之路传入中国</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="node unit-3">
+        <div class="card">
+            <span class="time-tag">第 15 课 · 秦汉时期的科技与文化</span>
+            <h3>秦汉科技与文化 <span class="status must">必背表格</span></h3>
+            <table class="compare">
+                <tr><th>领域</th><th>时期 / 人物</th><th>主要成就</th></tr>
+                <tr>
+                    <td>造纸术</td>
+                    <td>西汉发明；东汉蔡伦改进</td>
+                    <td>西汉时期已发明造纸术（如天水放马滩麻纸）；公元 105 年，<span class="highlight">蔡伦</span>用树皮、麻头、破布、旧渔网等改进造纸工艺，纸的质量大大提高，人称“蔡侯纸”；纸成为主要书写材料，便利了典籍流传，是中国对世界文明的伟大贡献之一</td>
+                </tr>
+                <tr>
+                    <td>医学</td>
+                    <td>东汉末年 张仲景</td>
+                    <td>写成《伤寒杂病论》，发展了中医学的理论和治疗方法，提出“治未病”思想；是中医临床理论体系的开创者，被后世称为“<span class="highlight">医圣</span>”</td>
+                </tr>
+                <tr>
+                    <td>医学</td>
+                    <td>东汉末年 华佗</td>
+                    <td>擅长用针灸、汤药治病，能实施外科手术；发明麻醉药剂“<span class="highlight">麻沸散</span>”；创编“<span class="highlight">五禽戏</span>”</td>
+                </tr>
+                <tr>
+                    <td>数学</td>
+                    <td>东汉</td>
+                    <td>《<span class="highlight">九章算术</span>》最晚成书于东汉时期，总结了东汉以前的数学知识，是当时世界上先进的数学著作</td>
+                </tr>
+                <tr>
+                    <td>农学</td>
+                    <td>西汉</td>
+                    <td>《<span class="highlight">氾胜之书</span>》总结关中地区的农业生产经验，提出多种农业生产方法</td>
+                </tr>
+                <tr>
+                    <td>史学</td>
+                    <td>西汉 司马迁</td>
+                    <td>《<span class="highlight">史记</span>》是我国第一部<span class="highlight">纪传体通史</span>，记述从传说中的黄帝到汉武帝时期约三千年的史事；鲁迅赞其为“史家之绝唱，无韵之《离骚》”</td>
+                </tr>
+                <tr>
+                    <td>科技</td>
+                    <td>东汉 张衡</td>
+                    <td>改进浑天仪，发明候风地动仪</td>
+                </tr>
+                <tr>
+                    <td>宗教</td>
+                    <td>东汉</td>
+                    <td>道教兴起：张角创立太平道、张陵创立五斗米道；<br>佛教：约公元前 6 世纪产生于古印度，两汉之际传入中国，东汉明帝时逐步传播开来</td>
+                </tr>
+            </table>
+            <ul style="margin-top:10px;">
+                <li>思想：东汉思想家王充著《论衡》，反对把天说成有意志的神，体现朴素的唯物主义思想</li>
+                <li>史学：东汉班固等人撰写《汉书》，是我国第一部纪传体断代史</li>
+                <li>文学：两汉文学成就的代表是汉赋和乐府诗</li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== 第四单元 ==================== -->
-    <div class="unit-title unit-4">
+    <div class="unit-title unit-4" id="unit-4">
         <span class="badge">第四<br>单元</span>
         <h2>三国两晋南北朝：政权分立与民族交融</h2>
-        <div class="sub">分裂 → 局部统一 → 民族大交融 → 江南开发</div>
+        <div class="sub">分裂 → 局部统一 → 民族大交融 → 江南开发（第 16—21 课）</div>
+    </div>
+
+    <!-- 第四单元横向总览轴 -->
+    <div class="horizon-axis">
+        <div class="axis-title">第四单元 · 时间轴总览</div>
+        <div class="axis-sub">三国鼎立到南北朝结束（公元 200 年 — 589 年）</div>
+
+        <div class="axis-row paleo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:10%;">
+                <div class="axis-time">公元<br>200年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">官渡之战</div>
+            </div>
+            <div class="axis-node" style="left:30%;">
+                <div class="axis-time">公元<br>208年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">赤壁之战</div>
+            </div>
+            <div class="axis-node" style="left:50%;">
+                <div class="axis-time">公元<br>220年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">曹丕建魏</div>
+            </div>
+            <div class="axis-node" style="left:70%;">
+                <div class="axis-time">公元<br>280年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">西晋统一</div>
+            </div>
+            <div class="axis-node" style="left:90%;">
+                <div class="axis-time">公元<br>317年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">东晋建立</div>
+            </div>
+        </div>
+
+        <div class="axis-row neolo">
+            <div class="axis-row-line"></div>
+            <div class="axis-node" style="left:10%;">
+                <div class="axis-time">公元<br>383年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">淝水之战</div>
+            </div>
+            <div class="axis-node" style="left:30%;">
+                <div class="axis-time">公元<br>420年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">南朝开始</div>
+            </div>
+            <div class="axis-node" style="left:50%;">
+                <div class="axis-time">公元<br>439年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">北魏统一北方</div>
+            </div>
+            <div class="axis-node" style="left:70%;">
+                <div class="axis-time">公元<br>494年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">孝文帝迁都</div>
+            </div>
+            <div class="axis-node" style="left:90%;">
+                <div class="axis-time">公元<br>589年</div>
+                <div class="axis-dot"></div>
+                <div class="axis-name">隋灭陈统一</div>
+            </div>
+        </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">公元 200 年 / 208 年</span>
+            <span class="time-tag">第 16 课 · 公元 200 年 / 208 年</span>
             <h3>官渡之战 · 赤壁之战 <span class="status must">高频</span></h3>
             <ul>
-                <li><span class="highlight">官渡之战</span>（200 年）：曹操击败袁绍，为统一北方奠定基础</li>
-                <li><span class="highlight">赤壁之战</span>（208 年）：孙刘联军击败曹操，为三国鼎立局面形成奠定基础</li>
+                <li><span class="highlight">官渡之战</span>（200 年）：曹操以少胜多击败袁绍，为统一北方奠定基础</li>
+                <li><span class="highlight">赤壁之战</span>（208 年）：孙刘联军以少胜多击败曹操，为三国鼎立局面形成奠定基础</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">公元 220 — 229 年</span>
+            <span class="time-tag">第 16 课 · 公元 220 — 229 年</span>
             <h3>三国鼎立 <span class="status key">局部统一</span></h3>
             <ul>
-                <li>220 年<span class="highlight">曹丕</span>建魏（洛阳）；221 年<span class="highlight">刘备</span>建蜀（成都）；229 年<span class="highlight">孙权</span>称帝建吴（建业）</li>
-                <li>230 年孙权派卫温到达<span class="highlight">夷洲</span>（台湾）</li>
+                <li>220 年<span class="highlight">曹丕</span>称帝建魏，定都洛阳；221 年<span class="highlight">刘备</span>称帝建汉（蜀汉），定都成都；229 年<span class="highlight">孙权</span>称帝建吴，定都建业</li>
+                <li>三国鼎立局面形成，实现了局部统一</li>
+                <li>经济发展：曹魏重视农业生产、兴修水利；蜀汉发展经济、改善民族关系；孙吴开发江东，造船业发达</li>
+                <li>230 年孙权派<span class="highlight">卫温</span>率船队到达<span class="highlight">夷洲</span>（今台湾），加强了大陆与台湾的联系</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">266 年 / 280 年</span>
-            <h3>西晋短暂统一</h3>
+            <span class="time-tag">第 17 课 · 266 年 / 280 年</span>
+            <h3>西晋短暂统一 · 北方各族内迁 <span class="status must">必背</span></h3>
             <ul>
-                <li>266 年司马炎建立西晋；280 年灭吴，统一全国</li>
-                <li>统一仅约 36 年，316 年西晋灭亡（八王之乱、少数民族内迁）</li>
+                <li>263 年魏灭蜀；266 年<span class="highlight">司马炎</span>建立西晋，定都洛阳；280 年西晋灭吴，统一全国</li>
+                <li>西晋统治集团腐朽奢侈；晋惠帝时发生“<span class="highlight">八王之乱</span>”，历时十几年，西晋从此衰落，中原人口大量南迁，形成我国古代历史上第一次大规模人口迁徙高潮</li>
+                <li>316 年，内迁的<span class="highlight">匈奴人</span>灭掉西晋</li>
+                <li><span class="highlight">北方各族内迁</span>：东汉、魏、晋时期，匈奴、鲜卑、羯、氐、羌等族不断内迁，到西晋时已迁至辽宁、陕西、山西、甘肃、青海、四川等地</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">317 — 589 年</span>
+            <span class="time-tag">第 18 课 · 317 — 589 年</span>
             <h3>东晋南朝 · 江南地区开发 <span class="status must">高频问答</span></h3>
             <ul>
-                <li>317 年东晋建立（建康）；南朝：宋、齐、梁、陈相继</li>
+                <li>317 年<span class="highlight">司马睿</span>在建康重建晋政权，史称东晋；“王与马，共天下”，门阀士族势力强大；祖逖等北伐最终未能成功</li>
+                <li>420 年东晋灭亡，此后宋、齐、梁、陈相继，定都建康，史称<span class="highlight">南朝</span></li>
             </ul>
             <div class="qa">
                 <strong>Q：江南地区开发的原因是什么？</strong><br>
-                ① <strong>人口因素（最主要）</strong>：北方人口大量南迁，带来了先进的生产工具和技术，也充实了劳动力资源[reference:19]；<br>
-                ② <strong>社会环境</strong>：南方战乱相对较少，社会比较安定[reference:20]；<br>
-                ③ <strong>自然条件</strong>：南方雨量充沛，气候湿润，土地肥沃[reference:21]；<br>
-                ④ <strong>政府政策</strong>：南方统治者实行有利于经济发展的措施（如兴修水利）[reference:22]；<br>
+                ① <strong>人口因素（最主要）</strong>：北方人口大量南迁，带来了先进的生产工具和技术，也充实了劳动力资源；<br>
+                ② <strong>社会环境</strong>：南方战乱相对较少，社会比较安定；<br>
+                ③ <strong>自然条件</strong>：南方雨量充沛，气候湿润，土地肥沃；<br>
+                ④ <strong>政府政策</strong>：南方统治者重视农业，实行有利于经济发展的措施（如兴修水利）；<br>
                 ⑤ 江南各族人民的辛勤劳动。
             </div>
             <div class="qa" style="border-left-color: var(--u4);">
-                <strong>Q：江南开发的影响是什么？</strong><br>
-                为六朝统治提供了物质基础；<strong>为经济重心南移奠定了基础</strong>；促进了南方科技与文学艺术的发展；推动了南方少数民族与汉族的交融[reference:23]。
+                <strong>Q：江南开发的表现与影响是什么？</strong><br>
+                表现：大量荒地被开垦，兴修水利；水稻栽培技术提高，麦稻兼作；蚕桑、冶铸、青瓷等手工业发展；商业繁荣，建康成为大都市。<br>
+                影响：为六朝统治提供了物质基础；<strong>为经济重心南移奠定了基础</strong>；促进了南方科技与文学艺术的发展；推动了南方少数民族与汉族的交融。
             </div>
         </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">439 年 / 494 年</span>
-            <h3>北魏统一北方 · 孝文帝改革 <span class="status must">民族交融</span></h3>
+            <span class="time-tag">第 19 课 · 383 年 / 439 — 494 年</span>
+            <h3>淝水之战 · 北魏孝文帝改革 <span class="status must">民族交融</span></h3>
             <ul>
-                <li>439 年北魏统一北方；494 年<span class="highlight">孝文帝迁都洛阳</span>，推行汉化改革</li>
-                <li><span class="highlight">措施</span>：说汉语、穿汉服、改汉姓、通婚姻、用汉制</li>
+                <li><span class="highlight">淝水之战</span>（383 年）：氐族建立的前秦（苻坚）与东晋交战，东晋以少胜多，前秦很快土崩瓦解，北方再度陷入分裂混战</li>
+                <li>439 年，鲜卑族拓跋部建立的<span class="highlight">北魏</span>统一北方</li>
+                <li>494 年<span class="highlight">孝文帝迁都洛阳</span>，推行汉化改革：说汉语、穿汉服、改汉姓、与汉族贵族通婚、用汉制</li>
                 <li><span class="highlight">作用</span>：促进民族交融，增强北魏实力；为隋唐统一多民族国家的发展奠定基础</li>
+                <li><span class="highlight">北朝政权更替</span>：北魏 → 东魏、西魏 → 北齐、北周（北周灭北齐，统一北方）</li>
+                <li><span class="highlight">北方民族大交融</span>：生产生活方式相互影响；汉语成为北方主要通用语言；民族隔阂与偏见逐渐减少，民族认同感增强</li>
             </ul>
         </div>
     </div>
 
     <div class="node unit-4">
         <div class="card">
-            <span class="time-tag">魏晋南北朝 · 科技文化</span>
-            <h3>承上启下的文化成就</h3>
+            <span class="time-tag">第 20 课 · 三国两晋南北朝 · 科技文化</span>
+            <h3>承上启下的科技与文化 <span class="status must">必背表格</span></h3>
+            <table class="compare">
+                <tr><th>领域</th><th>人物 / 时期</th><th>主要成就</th></tr>
+                <tr><td>农学</td><td>北朝 贾思勰</td><td>《<span class="highlight">齐民要术</span>》——我国现存最早的一部完整的农书，总结了农林牧副渔等方面的生产技术</td></tr>
+                <tr><td>数学·天文</td><td>南朝 祖冲之</td><td>把圆周率精确到小数点以后第七位（3.1415926—3.1415927），领先世界近千年；数学名著《缀术》；制定当时最先进的历法《<span class="highlight">大明历</span>》；制造指南车、水碓磨、千里船</td></tr>
+                <tr><td>地理</td><td>北魏 郦道元</td><td>《<span class="highlight">水经注</span>》——综合性的地理学专著</td></tr>
+                <tr><td>书法</td><td>曹魏 钟繇、胡昭；东晋 王羲之</td><td>钟繇、胡昭擅长书法；东晋<span class="highlight">王羲之</span>被誉为“书圣”，代表作《<span class="highlight">兰亭集序</span>》被称为“天下第一行书”；北魏碑刻书体（魏碑）</td></tr>
+                <tr><td>绘画</td><td>东晋 顾恺之</td><td>《女史箴图》《洛神赋图》</td></tr>
+                <tr><td>雕塑</td><td>南北朝</td><td>山西大同<span class="highlight">云冈石窟</span>、河南洛阳<span class="highlight">龙门石窟</span></td></tr>
+                <tr><td>文学</td><td>魏晋南北朝</td><td>曹操父子的诗刚健雄劲；陶渊明田园诗清新自然；南北朝民歌（北朝慷慨豪迈、南方细腻婉转）</td></tr>
+            </table>
+            <div class="qa">
+                <strong>阶段特征：</strong>魏晋南北朝时期的科技文化，既继承了秦汉以来的成就，又有所改革和创新；北方经济发展、江南地区开发提供了物质基础，民族大交融和外来文化的影响也推动了文化的发展，为隋唐时期科技文化的繁荣打下了坚实基础。
+            </div>
+        </div>
+    </div>
+
+    <div class="node unit-4">
+        <div class="card">
+            <span class="time-tag">第 21 课 · 活动课</span>
+            <h3>从考古发现看中华文明的起源</h3>
             <ul>
-                <li>数学：<span class="highlight">祖冲之</span>把圆周率精确到小数点后第七位</li>
-                <li>农学：贾思勰《齐民要术》——我国现存最早的一部完整的农书</li>
-                <li>书法：王羲之《兰亭集序》“天下第一行书”；绘画：顾恺之《女史箴图》《洛神赋图》</li>
-                <li>石窟：山西大同云冈石窟、河南洛阳龙门石窟</li>
+                <li>考古发现是了解史前社会历史的重要依据，出土文物是研究历史的第一手史料</li>
+                <li>良渚古城、陶寺古城等考古发现，证明距今约 5000 年前后，中华大地上已出现早期国家，进入文明社会</li>
+                <li>中华文明起源和初步发展具有<span class="highlight">多元一体</span>的特征：各地文化各具特色，又相互交流、彼此影响，最终汇聚成以中原为核心的中华文明</li>
             </ul>
+            <div class="qa">
+                <strong>方法提示：</strong>从出土文物中获取信息，要关注文物的<strong>年代、出土地点、用途、制作工艺</strong>等，并结合文献与考古发现相互印证，做到“论从史出、史料实证”。
+            </div>
         </div>
     </div>
 
